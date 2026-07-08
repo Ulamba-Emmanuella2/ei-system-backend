@@ -2,6 +2,18 @@
 
 Flask/Python backend for the **Crema** app, powered by [Groq](https://groq.com). Handles AI-driven emotional intelligence coaching conversations and scenario feedback.
 
+## Overview
+
+Crema is an emotional intelligence (EI) coaching app that helps users practice and improve their interpersonal and self-awareness skills through realistic, guided conversations. This backend service powers the AI coaching engine: it manages session state, generates context-aware conversational responses via Groq's LLM API, and evaluates completed sessions to produce structured EI feedback and scoring.
+
+A typical session flow looks like this:
+
+1. The client calls `/start` to initialize a new coaching scenario and receive an opening prompt.
+2. The user and AI coach exchange messages through `/reply`, with the backend maintaining conversation context and steering the dialogue toward the scenario's learning goals.
+3. Once the conversation concludes, `/end` analyzes the full exchange and returns feedback — highlighting strengths, growth areas, and an EI score — to help the user reflect on their performance.
+
+This backend is designed to be lightweight and deployment-friendly on Render, with the Flutter frontend consuming these endpoints to drive the in-app coaching experience.
+
 ## Related Repositories
 
 - **Backend** — this repo
